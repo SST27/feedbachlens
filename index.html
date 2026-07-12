@@ -3,159 +3,82 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>FeedbackLens — Customer Feedback Analyzer by Sakthy</title>
+<title>BusinessTone — Professional Communication Tool by Sakthy</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --ink:#1a1a2e;--ink-light:#4a4a6a;--surface:#f4f6f3;
-  --accent:#2d6a4f;--accent-warm:#e07a2f;--accent-pale:#eaf4ee;
-  --border:#dde0d8;--card:#fff;
-  --positive:#2d6a4f;--positive-pale:#eaf4ee;
-  --negative:#c0392b;--negative-pale:#fdecea;
-  --neutral:#3d5a80;--neutral-pale:#e8f0f8;
-  --radius:10px;
-}
+:root{--ink:#1a1a2e;--ink-light:#4a4a6a;--surface:#f7f6f3;--accent:#3d5a80;--accent-warm:#c47a3a;--accent-pale:#e8f0f8;--border:#e0ddd8;--success:#2d7a4f;--success-pale:#eaf4ee;--error:#c0392b;--radius:10px;}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--surface);color:var(--ink);min-height:100vh;line-height:1.6;}
 header{background:var(--ink);color:#fff;padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;}
 .logo{font-size:16px;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;}
 .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-warm);display:inline-block;}
 .badge{font-size:11px;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:20px;color:rgba(255,255,255,.65);letter-spacing:.5px;font-family:monospace;}
-.hero{padding:40px 28px 24px;max-width:860px;margin:0 auto;}
+.hero{padding:40px 28px 24px;max-width:820px;margin:0 auto;}
 .hero-tag{font-size:11px;color:var(--accent-warm);letter-spacing:1.5px;text-transform:uppercase;font-family:monospace;margin-bottom:12px;}
 .hero h1{font-size:clamp(22px,3.5vw,32px);font-weight:600;line-height:1.2;letter-spacing:-.6px;margin-bottom:10px;}
 .hero h1 span{color:var(--accent);}
-.hero p{font-size:15px;color:var(--ink-light);font-weight:300;max-width:500px;}
-main{max-width:860px;margin:0 auto;padding:0 28px 64px;}
+.hero p{font-size:15px;color:var(--ink-light);font-weight:300;max-width:480px;}
+main{max-width:820px;margin:0 auto;padding:0 28px 56px;}
 .section-label{font-size:11px;font-weight:500;color:var(--ink-light);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;display:block;}
-
-/* INPUT AREA */
-.input-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
-.input-card-head{padding:12px 16px;border-bottom:1px solid var(--border);background:#fafaf8;display:flex;align-items:center;justify-content:space-between;}
-.input-card-label{font-size:12px;font-weight:500;color:var(--ink-light);text-transform:uppercase;letter-spacing:.5px;}
-.review-count{font-size:12px;font-family:monospace;color:var(--ink-light);}
-textarea{font-family:inherit;font-size:14px;line-height:1.7;width:100%;border:none;padding:16px;resize:vertical;min-height:220px;color:var(--ink);background:var(--card);outline:none;}
-textarea::placeholder{color:#b8b8c8;font-style:italic;}
-
-/* CONTROLS */
-.controls-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:flex-end;}
-.control-group{display:flex;flex-direction:column;flex:1;min-width:140px;}
+.controls-row{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.control-group{display:flex;flex-direction:column;flex:1;min-width:130px;}
 select{font-family:inherit;font-size:14px;border:1.5px solid var(--border);border-radius:8px;padding:9px 32px 9px 12px;background:#fff;color:var(--ink);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a4a6a'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
 select:focus{outline:2px solid var(--accent);outline-offset:1px;}
-.btn-analyze{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:11px 28px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s;white-space:nowrap;}
-.btn-analyze:hover{background:#1e4d38;}
-.btn-analyze:disabled{background:#9aabb8;cursor:not-allowed;}
+.tone-row{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.chip{padding:6px 15px;border-radius:20px;border:1.5px solid var(--border);font-size:13px;cursor:pointer;background:#fff;color:var(--ink);font-family:inherit;font-weight:400;transition:all .12s;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:580px){.workspace{grid-template-columns:1fr;}}
+.panel{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.panel-head{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.panel-head.in{background:#fafaf8;}
+.panel-head.out{background:var(--accent-pale);}
+.panel-label{font-size:11px;font-weight:500;color:var(--ink-light);text-transform:uppercase;letter-spacing:.5px;}
+.char-count{font-size:11px;color:#9a9aaa;font-family:monospace;}
+textarea{font-family:inherit;font-size:14px;line-height:1.65;width:100%;border:none;padding:14px;resize:vertical;min-height:170px;color:var(--ink);background:#fff;outline:none;}
+.output-area{padding:14px;min-height:170px;font-size:14px;line-height:1.65;color:var(--ink);white-space:pre-wrap;}
+.placeholder{color:#b0b0c0;font-style:italic;}
+.action-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;}
+.btn-run{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:11px 24px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s;}
+.btn-run:hover{background:#2e4568;}
+.btn-run:disabled{background:#9aabb8;cursor:not-allowed;}
+.btn-copy{background:transparent;border:1.5px solid var(--border);border-radius:8px;padding:10px 18px;font-family:inherit;font-size:13px;color:var(--ink-light);cursor:pointer;transition:all .15s;display:none;}
+.btn-copy:hover{border-color:var(--accent);color:var(--accent);}
+.btn-copy.copied{border-color:var(--success);color:var(--success);background:var(--success-pale);}
 .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;}
 @keyframes spin{to{transform:rotate(360deg);}}
-
-/* EXAMPLES */
-.examples-row{margin-bottom:24px;}
-.examples-label{font-size:11px;font-weight:500;color:var(--ink-light);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:block;}
+.typo-banner{background:#fff8e8;border:1px solid #f0d070;border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;display:none;}
+.typo-banner.visible{display:block;}
+.typo-title{font-weight:600;color:#b07800;display:block;margin-bottom:6px;}
+.typo-list{padding-left:18px;display:flex;flex-direction:column;gap:4px;color:#5a4000;}
+.typo-list li{font-family:monospace;font-size:13px;}
+.typo-note{margin-top:8px;color:#7a5800;font-size:12.5px;}
+.explain-card{background:var(--accent-pale);border:1px solid #c0d4e8;border-radius:var(--radius);padding:16px;font-size:13.5px;line-height:1.6;margin-bottom:24px;display:none;}
+.explain-card.visible{display:block;}
+.explain-title{font-weight:600;color:var(--accent);display:block;margin-bottom:10px;}
+.explain-list{padding-left:18px;display:flex;flex-direction:column;gap:5px;}
+.examples{margin-top:28px;padding-top:24px;border-top:1px solid var(--border);}
+.examples-title{font-size:11px;font-weight:500;color:var(--ink-light);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
 .example-pills{display:flex;gap:8px;flex-wrap:wrap;}
-.example-pill{padding:7px 14px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:13px;cursor:pointer;color:var(--ink-light);font-family:inherit;transition:all .15s;}
+.example-pill{padding:7px 14px;border-radius:8px;background:#fff;border:1px solid var(--border);font-size:13px;cursor:pointer;color:var(--ink-light);font-family:inherit;transition:all .15s;}
 .example-pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-pale);}
-
-/* REPORT */
-#reportSection{display:none;}
-.report-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
-.report-title{font-size:18px;font-weight:600;letter-spacing:-.3px;}
-.btn-download{background:transparent;border:1.5px solid var(--border);border-radius:8px;padding:8px 18px;font-family:inherit;font-size:13px;color:var(--ink-light);cursor:pointer;transition:all .15s;}
-.btn-download:hover{border-color:var(--accent);color:var(--accent);}
-
-/* SENTIMENT BANNER */
-.sentiment-banner{border-radius:var(--radius);padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;gap:16px;}
-.sentiment-banner.positive{background:var(--positive-pale);border:1px solid #b7dfc8;}
-.sentiment-banner.negative{background:var(--negative-pale);border:1px solid #f5c0bb;}
-.sentiment-banner.mixed{background:var(--neutral-pale);border:1px solid #c0d4e8;}
-.sentiment-icon{font-size:32px;line-height:1;}
-.sentiment-text{}
-.sentiment-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;opacity:.7;}
-.sentiment-value{font-size:20px;font-weight:600;letter-spacing:-.3px;}
-.sentiment-summary{font-size:14px;margin-top:6px;opacity:.85;line-height:1.5;}
-
-/* SCORE BAR */
-.score-wrap{margin-left:auto;text-align:center;min-width:80px;}
-.score-num{font-size:36px;font-weight:600;line-height:1;letter-spacing:-.5px;}
-.score-label{font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.5px;}
-
-/* GRID */
-.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
-@media(max-width:600px){.report-grid{grid-template-columns:1fr;}}
-.report-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;}
-.report-card-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-.report-card-title.positive{color:var(--positive);}
-.report-card-title.negative{color:var(--negative);}
-.report-card-title.recommendations{color:var(--neutral);}
-.report-card-title.themes{color:var(--accent-warm);}
-.point-list{display:flex;flex-direction:column;gap:10px;}
-.point-item{display:flex;gap:10px;font-size:13.5px;line-height:1.55;}
-.point-dot{width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0;}
-.point-dot.positive{background:var(--positive);}
-.point-dot.negative{background:var(--negative);}
-.point-dot.neutral{background:var(--neutral);}
-.point-dot.warm{background:var(--accent-warm);}
-
-/* FULL WIDTH CARD */
-.report-card-full{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;}
-
-/* THEME TAGS */
-.theme-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-.theme-tag{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;background:#f0f0f0;color:var(--ink-light);border:1px solid var(--border);}
-
-/* QUOTE SECTION */
-.quotes-list{display:flex;flex-direction:column;gap:10px;}
-.quote-item{background:#fafaf8;border-left:3px solid var(--border);border-radius:0 6px 6px 0;padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--ink-light);font-style:italic;}
-
-.error-box{background:#fdecea;border:1px solid #f5c0bb;border-radius:var(--radius);padding:16px;color:var(--negative);font-size:14px;margin-bottom:16px;display:none;}
-.error-box.visible{display:block;}
-
 footer{text-align:center;padding:20px 28px;font-size:12px;color:#9a9aaa;border-top:1px solid var(--border);}
 .footer-tag{display:inline-block;font-family:monospace;background:var(--ink);color:rgba(255,255,255,.7);padding:2px 9px;border-radius:4px;font-size:11px;margin-top:5px;}
+.error-text{color:var(--error);}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo"><span class="logo-dot"></span>FeedbackLens</div>
-  <span class="badge">AI Feedback Analyzer</span>
+  <div class="logo"><span class="logo-dot"></span>BusinessTone</div>
+  <span class="badge">AI Communication Tool</span>
 </header>
-
 <div class="hero">
-  <div class="hero-tag">Portfolio Project 2 &middot; Sakthy &middot; Communication &amp; Management</div>
-  <h1>Turn customer feedback into<br><span>clear business insights</span></h1>
-  <p>Paste in reviews or feedback &mdash; in English or German &mdash; and get an instant structured report with sentiment, key themes, and recommendations.</p>
+  <div class="hero-tag">Portfolio Project &middot; Sakthy &middot; Communication &amp; Management</div>
+  <h1>Turn any message into<br><span>professional business language</span></h1>
+  <p>Paste your draft &mdash; in English or German &mdash; and get a rewritten version that is clear, polished, and workplace-ready.</p>
 </div>
-
 <main>
-
-  <!-- Examples -->
-  <div class="examples-row">
-    <span class="examples-label">Try an example</span>
-    <div class="example-pills">
-      <button class="example-pill" data-example="cafe">Coffee shop reviews</button>
-      <button class="example-pill" data-example="hotel">Hotel feedback (German)</button>
-      <button class="example-pill" data-example="app">App store reviews</button>
-      <button class="example-pill" data-example="kita">Kita parent feedback</button>
-    </div>
-  </div>
-
-  <!-- Input -->
-  <div class="input-card">
-    <div class="input-card-head">
-      <span class="input-card-label">Paste your reviews here</span>
-      <span class="review-count" id="reviewCount">0 reviews detected</span>
-    </div>
-    <textarea id="feedbackInput" placeholder="Paste customer reviews here. Separate each review with a blank line or a number like 1. 2. 3.
-
-Example:
-The coffee was amazing and the staff were so friendly. Will definitely come back!
-
-Waited 20 minutes for my order. Not acceptable for a simple coffee shop.
-
-Great atmosphere, nice music, but prices are too high for the quality."></textarea>
-  </div>
-
-  <!-- Controls -->
   <div class="controls-row">
     <div class="control-group">
       <span class="section-label">Input Language</span>
@@ -166,273 +89,120 @@ Great atmosphere, nice music, but prices are too high for the quality."></textar
       </select>
     </div>
     <div class="control-group">
-      <span class="section-label">Business Type</span>
-      <select id="businessType">
-        <option value="general business">General Business</option>
-        <option value="cafe or restaurant">Cafe / Restaurant</option>
-        <option value="hotel or accommodation">Hotel / Accommodation</option>
-        <option value="retail shop">Retail Shop</option>
-        <option value="app or software">App / Software</option>
-        <option value="educational institution">Educational Institution</option>
-        <option value="healthcare">Healthcare</option>
+      <span class="section-label">Output Language</span>
+      <select id="outputLang">
+        <option value="English">English</option>
+        <option value="German">German (Deutsch)</option>
+        <option value="both">Both languages</option>
       </select>
     </div>
     <div class="control-group">
-      <span class="section-label">Report Language</span>
-      <select id="reportLang">
-        <option value="English">English</option>
-        <option value="German">German (Deutsch)</option>
+      <span class="section-label">Context</span>
+      <select id="context">
+        <option value="general business">General Business</option>
+        <option value="job application">Job Application</option>
+        <option value="customer service">Customer Service</option>
+        <option value="internal team">Internal Team</option>
+        <option value="complaint or request">Complaint / Request</option>
       </select>
     </div>
-    <button class="btn-analyze" id="btnAnalyze">&#9678; Analyze Feedback</button>
   </div>
-
-  <div class="error-box" id="errorBox"></div>
-
-  <!-- REPORT OUTPUT -->
-  <div id="reportSection">
-    <div class="report-header">
-      <div class="report-title" id="reportTitle">Feedback Analysis Report</div>
-      <button class="btn-download" onclick="downloadReport()">&#8595; Download Report</button>
-    </div>
-
-    <!-- Sentiment Banner -->
-    <div class="sentiment-banner" id="sentimentBanner">
-      <div class="sentiment-icon" id="sentimentIcon"></div>
-      <div class="sentiment-text">
-        <div class="sentiment-label">Overall Sentiment</div>
-        <div class="sentiment-value" id="sentimentValue"></div>
-        <div class="sentiment-summary" id="sentimentSummary"></div>
-      </div>
-      <div class="score-wrap">
-        <div class="score-num" id="scoreNum"></div>
-        <div class="score-label">/ 10 Score</div>
-      </div>
-    </div>
-
-    <!-- Grid: Positives + Negatives -->
-    <div class="report-grid">
-      <div class="report-card">
-        <div class="report-card-title positive">&#9650; What customers love</div>
-        <div class="point-list" id="positivesList"></div>
-      </div>
-      <div class="report-card">
-        <div class="report-card-title negative">&#9660; Main complaints</div>
-        <div class="point-list" id="negativesList"></div>
-      </div>
-    </div>
-
-    <!-- Themes -->
-    <div class="report-card-full">
-      <div class="report-card-title themes">&#9670; Key Themes Mentioned</div>
-      <div class="theme-tags" id="themesList"></div>
-    </div>
-
-    <!-- Recommendations -->
-    <div class="report-card-full">
-      <div class="report-card-title recommendations">&#10003; Recommendations for the Business</div>
-      <div class="point-list" id="recommendationsList"></div>
-    </div>
-
-    <!-- Notable quotes -->
-    <div class="report-card-full">
-      <div class="report-card-title" style="color:var(--ink-light)">&#8220; Notable Quotes</div>
-      <div class="quotes-list" id="quotesList"></div>
-    </div>
-
+  <span class="section-label">Tone</span>
+  <div class="tone-row" id="toneRow">
+    <button class="chip active" data-tone="formal">Formal</button>
+    <button class="chip" data-tone="friendly professional">Friendly Professional</button>
+    <button class="chip" data-tone="assertive">Assertive</button>
+    <button class="chip" data-tone="concise">Concise</button>
+    <button class="chip" data-tone="warm and empathetic">Warm &amp; Empathetic</button>
   </div>
-
+  <div class="workspace">
+    <div class="panel">
+      <div class="panel-head in">
+        <span class="panel-label">Your Draft</span>
+        <span class="char-count" id="charCount">0 chars</span>
+      </div>
+      <textarea id="inputText" placeholder="Type or paste your message here — casual, rough, any style. It does not have to be perfect."></textarea>
+    </div>
+    <div class="panel">
+      <div class="panel-head out">
+        <span class="panel-label">Polished Version</span>
+        <span class="char-count" id="outCharCount"></span>
+      </div>
+      <div class="output-area" id="outputArea"><span class="placeholder">Your professional version will appear here...</span></div>
+    </div>
+  </div>
+  <div class="action-row">
+    <button class="btn-run" id="btnRun">&#10022; Polish this message</button>
+    <button class="btn-copy" id="btnCopy">Copy</button>
+  </div>
+  <div class="typo-banner" id="typoBanner">
+    <span class="typo-title">&#9888; Typos found in your original input</span>
+    <ul class="typo-list" id="typoList"></ul>
+    <p class="typo-note">These were in your draft - always proofread your original before sending.</p>
+  </div>
+  <div class="explain-card" id="explainCard">
+    <span class="explain-title">What changed and why</span>
+    <ul class="explain-list" id="explainList"></ul>
+  </div>
+  <div class="examples">
+    <div class="examples-title">Try an example</div>
+    <div class="example-pills">
+      <button class="example-pill" data-example="followup">Following up on job application...</button>
+      <button class="example-pill" data-example="complaint">Annoyed about late delivery...</button>
+      <button class="example-pill" data-example="german">German: Termin anfragen</button>
+      <button class="example-pill" data-example="meeting">Reschedule team meeting</button>
+    </div>
+  </div>
 </main>
-
 <footer>
   Built by Sakthy &middot; Studienkolleg ESKW Magdeburg &middot; W-Kurs International Management<br>
-  <span class="footer-tag">AI Portfolio Project 2 &mdash; Customer Feedback Analyzer</span>
+  <span class="footer-tag">AI Portfolio Project 1 - Business Communication Tool</span>
 </footer>
-
 <script>
-var GROQ_KEY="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";
+var GROQ_KEY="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";
 var GROQ_URL="https://api.groq.com/openai/v1/chat/completions";
 var GROQ_MODEL="llama-3.3-70b-versatile";
-
-var EXAMPLES={
-  cafe:"The coffee was amazing and the staff so friendly. Will definitely come back!\n\nWaited 20 minutes for my order. Not acceptable for a simple coffee.\n\nGreat atmosphere and music but prices are a bit high for what you get.\n\nBest flat white in town. The barista remembered my name after just two visits!\n\nThe place was dirty and the toilet was out of order. Very disappointing.\n\nLove this little cafe. Perfect spot to work from. Good wifi too.",
-  hotel:"Das Zimmer war sehr sauber und das Personal extrem freundlich und hilfsbereit.\n\nDer Check-in hat viel zu lange gedauert, fast 45 Minuten. Inakzeptabel.\n\nFruehstueck war hervorragend, grosse Auswahl und alles frisch. Gerne wieder!\n\nDie Lage ist perfekt, zentral und trotzdem ruhig. Sehr zu empfehlen.\n\nKlimaanlage im Zimmer war defekt, trotz mehrfacher Meldung wurde nichts repariert.\n\nSchoenes Hotel mit tollem Spa-Bereich. Preis-Leistung stimmt.",
-  app:"The app crashes every time I try to open my saved files. Totally unusable.\n\nLove the clean interface. Finally an app that doesn't overwhelm you with buttons.\n\nWhy is there no dark mode? My eyes hurt after 10 minutes.\n\nCustomer support responded within an hour. Really impressed.\n\nThe latest update broke the export feature. Please fix this ASAP.\n\nBest productivity app I have used. Worth every cent of the subscription.",
-  kita:"Die Erzieherinnen sind sehr einfuehlsam und meine Tochter liebt es dort.\n\nDie Kommunikation mit den Eltern koennte besser sein. Oft erfahren wir Dinge sehr kurzfristig.\n\nTolle Aussenanlage, viel Platz zum Spielen. Unser Sohn ist jeden Tag begeistert.\n\nDie Oeffnungszeiten sind fuer Vollzeitberufstaetige leider nicht ausreichend.\n\nWir sind sehr zufrieden. Die Eingewoehnung wurde professionell und liebevoll begleitet.\n\nDas Mittagessen ist abwechslungsreich und die Kinder essen gut."
-};
-
-var lastReportData = null;
-
-// Count reviews on input
-document.getElementById("feedbackInput").addEventListener("input", function(){
-  var val = this.value.trim();
-  if(!val){document.getElementById("reviewCount").textContent="0 reviews detected";return;}
-  var count = countReviews(val);
-  document.getElementById("reviewCount").textContent = count + " review"+(count===1?"":"s")+" detected";
-});
-
-function countReviews(text){
-  // Split by blank lines or numbered patterns
-  var parts = text.split(/\n\s*\n|(?=\n\d+[\.\)])/);
-  return parts.filter(function(p){return p.trim().length > 10;}).length;
-}
-
-// Load examples
-document.querySelectorAll(".example-pill").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    var ex = EXAMPLES[btn.dataset.example];
-    document.getElementById("feedbackInput").value = ex;
-    var count = countReviews(ex);
-    document.getElementById("reviewCount").textContent = count + " reviews detected";
-    if(btn.dataset.example==="hotel"||btn.dataset.example==="kita"){
-      document.getElementById("inputLang").value="German";
-      document.getElementById("businessType").value=btn.dataset.example==="hotel"?"hotel or accommodation":"educational institution";
-    } else if(btn.dataset.example==="cafe"){
-      document.getElementById("inputLang").value="English";
-      document.getElementById("businessType").value="cafe or restaurant";
-    } else {
-      document.getElementById("inputLang").value="English";
-      document.getElementById("businessType").value="app or software";
-    }
-    document.getElementById("reportSection").style.display="none";
-    document.getElementById("errorBox").classList.remove("visible");
-  });
-});
-
-// Main analyze function
-document.getElementById("btnAnalyze").addEventListener("click", runAnalysis);
-
-async function runAnalysis(){
-  var input = document.getElementById("feedbackInput").value.trim();
-  if(!input||input.length < 20){
-    showError("Please paste at least one customer review before analyzing.");
-    return;
-  }
-
-  var inputLang = document.getElementById("inputLang").value;
-  var businessType = document.getElementById("businessType").value;
-  var reportLang = document.getElementById("reportLang").value;
-  var btnAnalyze = document.getElementById("btnAnalyze");
-
-  btnAnalyze.disabled=true;
-  btnAnalyze.innerHTML='<span class="spinner"></span> Analyzing...';
-  document.getElementById("reportSection").style.display="none";
-  document.getElementById("errorBox").classList.remove("visible");
-
-  var sys = 'You are a professional customer feedback analyst specializing in business intelligence.\n\nAnalyze the provided customer reviews and return ONLY a valid JSON object with no markdown, no code fences, no extra text.\n\nRequired JSON format:\n{\n  "sentiment": "Positive" or "Mixed" or "Negative",\n  "score": <number 1-10>,\n  "summary": "<2 sentence overall summary of the feedback>",\n  "positives": ["point 1", "point 2", "point 3"],\n  "negatives": ["point 1", "point 2", "point 3"],\n  "themes": ["theme1", "theme2", "theme3", "theme4", "theme5"],\n  "recommendations": ["recommendation 1", "recommendation 2", "recommendation 3"],\n  "quotes": ["exact short quote from a review", "another quote", "another quote"]\n}\n\nRules:\n- Business type: ' + businessType + '\n- Input language: ' + (inputLang==="auto"?"auto-detect":inputLang) + '\n- Write the entire report in: ' + reportLang + '\n- positives: 3 specific things customers praised\n- negatives: 3 specific complaints or issues raised\n- themes: 5 short keyword tags (e.g. "Staff friendliness", "Wait times")\n- recommendations: 3 concrete actionable steps the business should take\n- quotes: 3 short direct quotes from the reviews that best represent the overall feedback\n- score: honest rating based on overall sentiment (1=terrible, 10=excellent)\n- Be specific and business-focused, not generic';
-
-  var userMsg = 'Business type: ' + businessType + '\nReport language: ' + reportLang + '\n\nCustomer reviews:\n"""\n' + input + '\n"""';
-
+var EXAMPLES={followup:{text:"Hi, I applied for the customer service job two weeks ago and haven't heard back. Just wanted to check if you got my application and if there's any update.",inputLang:"English",outputLang:"English",context:"job application",tone:"formal"},complaint:{text:"I'm really annoyed that my order still hasn't arrived. I ordered it 10 days ago and nobody is helping me. This is unacceptable and I want a refund.",inputLang:"English",outputLang:"English",context:"complaint or request",tone:"assertive"},german:{text:"Ich wollte mal fragen ob ich vielleicht naechste Woche einen Termin haben kann wegen meiner Bewerbung. Ich bin ziemlich flexibel.",inputLang:"German",outputLang:"German",context:"job application",tone:"formal"},meeting:{text:"Hey, can we push the meeting to Thursday? I have something come up on Wednesday and won't be able to make it.",inputLang:"English",outputLang:"English",context:"internal team",tone:"friendly professional"}};
+var selectedTone="formal",lastResult=null;
+document.getElementById("toneRow").addEventListener("click",function(e){if(!e.target.classList.contains("chip"))return;document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("active");});e.target.classList.add("active");selectedTone=e.target.dataset.tone;});
+document.getElementById("inputText").addEventListener("input",function(){document.getElementById("charCount").textContent=this.value.length+" chars";});
+document.getElementById("inputText").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter")runPolish();});
+document.querySelectorAll(".example-pill").forEach(function(btn){btn.addEventListener("click",function(){var ex=EXAMPLES[btn.dataset.example];document.getElementById("inputText").value=ex.text;document.getElementById("charCount").textContent=ex.text.length+" chars";document.getElementById("inputLang").value=ex.inputLang;document.getElementById("outputLang").value=ex.outputLang;document.getElementById("context").value=ex.context;document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("active",c.dataset.tone===ex.tone);});selectedTone=ex.tone;resetOutput();});});
+document.getElementById("btnCopy").addEventListener("click",function(){if(!lastResult)return;navigator.clipboard.writeText(lastResult.rewritten).then(function(){var b=document.getElementById("btnCopy");b.textContent="Copied!";b.classList.add("copied");setTimeout(function(){b.textContent="Copy";b.classList.remove("copied");},2000);});});
+function resetOutput(){lastResult=null;document.getElementById("outputArea").innerHTML='<span class="placeholder">Your professional version will appear here...</span>';document.getElementById("outCharCount").textContent="";document.getElementById("typoBanner").classList.remove("visible");document.getElementById("explainCard").classList.remove("visible");document.getElementById("btnCopy").style.display="none";}
+async function runPolish(){
+  var input=document.getElementById("inputText").value.trim();
+  if(!input)return;
+  var inputLang=document.getElementById("inputLang").value;
+  var outputLang=document.getElementById("outputLang").value;
+  var context=document.getElementById("context").value;
+  var tone=selectedTone;
+  var btnRun=document.getElementById("btnRun");
+  var outputArea=document.getElementById("outputArea");
+  btnRun.disabled=true;btnRun.innerHTML='<span class="spinner"></span> Polishing...';
+  outputArea.innerHTML='<span class="placeholder">Rewriting...</span>';
+  document.getElementById("typoBanner").classList.remove("visible");
+  document.getElementById("explainCard").classList.remove("visible");
+  document.getElementById("btnCopy").style.display="none";
+  var outRule=outputLang==="both"?"Provide text in BOTH English AND German. Label clearly: EN: then DE:":outputLang;
+  var inRule=inputLang!=="auto"?"Input is in "+inputLang:"Auto-detect input language";
+  var sys='You are a professional business communication expert in English and German. Rewrite messages to be professional and workplace-appropriate. Respond ONLY with valid JSON, no markdown, no code fences: {"rewritten":"polished version","changes":["change 1","change 2","change 3"],"inputTypos":["wrong to correct or empty array"]}. Rules: Tone: '+tone+'. Context: '+context+'. Output: '+outRule+'. '+inRule+'. For German use Sie-form. CRITICAL: check your own output for spelling errors before returning. changes: 3 bullets on what changed and why. inputTypos: list as wrong to correct, empty array if none.';
   try{
-    var res = await fetch(GROQ_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},
-      body:JSON.stringify({model:GROQ_MODEL,temperature:0.3,max_tokens:1500,messages:[{role:"system",content:sys},{role:"user",content:userMsg}]})
-    });
-    var data = await res.json();
-    if(!res.ok) throw new Error(data.error&&data.error.message?data.error.message:"API error "+res.status);
-    var raw = data.choices[0].message.content;
-    var parsed = JSON.parse(raw.replace(/```json|```/g,"").trim());
-    lastReportData = parsed;
-    renderReport(parsed, businessType, reportLang);
-  } catch(e){
-    showError("Analysis failed: "+e.message+". Please try again.");
-  }
-
-  btnAnalyze.disabled=false;
-  btnAnalyze.innerHTML="&#9678; Analyze Feedback";
+    var res=await fetch(GROQ_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY},body:JSON.stringify({model:GROQ_MODEL,temperature:0.3,max_tokens:1000,messages:[{role:"system",content:sys},{role:"user",content:"Context: "+context+"\nTone: "+tone+"\nOutput: "+outputLang+"\n\nMessage:\n"+input}]})});
+    var data=await res.json();
+    if(!res.ok)throw new Error(data.error&&data.error.message?data.error.message:"Error "+res.status);
+    var raw=data.choices[0].message.content;
+    var parsed=JSON.parse(raw.replace(/```json|```/g,"").trim());
+    lastResult=parsed;
+    outputArea.textContent=parsed.rewritten;
+    document.getElementById("outCharCount").textContent=parsed.rewritten.length+" chars";
+    document.getElementById("btnCopy").style.display="block";
+    if(parsed.inputTypos&&parsed.inputTypos.length>0){document.getElementById("typoList").innerHTML=parsed.inputTypos.map(function(t){return "<li>"+t+"</li>";}).join("");document.getElementById("typoBanner").classList.add("visible");}
+    if(parsed.changes&&parsed.changes.length>0){document.getElementById("explainList").innerHTML=parsed.changes.map(function(c){return "<li>"+c+"</li>";}).join("");document.getElementById("explainCard").classList.add("visible");}
+  }catch(e){outputArea.innerHTML='<span class="error-text">Something went wrong - '+e.message+'</span>';}
+  btnRun.disabled=false;btnRun.innerHTML="&#10022; Polish this message";
 }
-
-function renderReport(d, businessType, reportLang){
-  // Title
-  document.getElementById("reportTitle").textContent = reportLang==="German" ? "Feedback-Analysebericht" : "Feedback Analysis Report";
-
-  // Sentiment banner
-  var banner = document.getElementById("sentimentBanner");
-  banner.className = "sentiment-banner";
-  var icon = "", cls = "";
-  if(d.sentiment==="Positive"||d.sentiment==="Positiv"){icon="😊";cls="positive";}
-  else if(d.sentiment==="Negative"||d.sentiment==="Negativ"){icon="😞";cls="negative";}
-  else{icon="😐";cls="mixed";}
-  banner.classList.add(cls);
-  document.getElementById("sentimentIcon").textContent=icon;
-  document.getElementById("sentimentValue").textContent=d.sentiment;
-  document.getElementById("sentimentSummary").textContent=d.summary;
-  document.getElementById("scoreNum").textContent=d.score;
-
-  // Positives
-  document.getElementById("positivesList").innerHTML = (d.positives||[]).map(function(p){
-    return '<div class="point-item"><span class="point-dot positive"></span><span>'+p+'</span></div>';
-  }).join("");
-
-  // Negatives
-  document.getElementById("negativesList").innerHTML = (d.negatives||[]).map(function(p){
-    return '<div class="point-item"><span class="point-dot negative"></span><span>'+p+'</span></div>';
-  }).join("");
-
-  // Themes
-  document.getElementById("themesList").innerHTML = (d.themes||[]).map(function(t){
-    return '<span class="theme-tag">'+t+'</span>';
-  }).join("");
-
-  // Recommendations
-  document.getElementById("recommendationsList").innerHTML = (d.recommendations||[]).map(function(r){
-    return '<div class="point-item"><span class="point-dot neutral"></span><span>'+r+'</span></div>';
-  }).join("");
-
-  // Quotes
-  document.getElementById("quotesList").innerHTML = (d.quotes||[]).map(function(q){
-    return '<div class="quote-item">"'+q+'"</div>';
-  }).join("");
-
-  document.getElementById("reportSection").style.display="block";
-  document.getElementById("reportSection").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function showError(msg){
-  var box = document.getElementById("errorBox");
-  box.textContent = msg;
-  box.classList.add("visible");
-}
-
-function downloadReport(){
-  if(!lastReportData) return;
-  var d = lastReportData;
-  var lines = [
-    "FEEDBACKLENS — CUSTOMER FEEDBACK ANALYSIS REPORT",
-    "Generated by FeedbackLens | Built by Sakthy",
-    "================================================",
-    "",
-    "OVERALL SENTIMENT: " + d.sentiment + " (" + d.score + "/10)",
-    "",
-    "SUMMARY:",
-    d.summary,
-    "",
-    "WHAT CUSTOMERS LOVE:",
-    (d.positives||[]).map(function(p){return "  + "+p;}).join("\n"),
-    "",
-    "MAIN COMPLAINTS:",
-    (d.negatives||[]).map(function(p){return "  - "+p;}).join("\n"),
-    "",
-    "KEY THEMES:",
-    "  " + (d.themes||[]).join(", "),
-    "",
-    "RECOMMENDATIONS:",
-    (d.recommendations||[]).map(function(r,i){return "  "+(i+1)+". "+r;}).join("\n"),
-    "",
-    "NOTABLE QUOTES:",
-    (d.quotes||[]).map(function(q){return '  "'+q+'"';}).join("\n"),
-    "",
-    "================================================",
-    "FeedbackLens | sst27.github.io/feedbacklens"
-  ];
-  var text = lines.join("\n");
-  var blob = new Blob([text],{type:"text/plain"});
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "feedback-analysis-report.txt";
-  a.click();
-}
+document.getElementById("btnRun").addEventListener("click",runPolish);
 </script>
 </body>
 </html>
